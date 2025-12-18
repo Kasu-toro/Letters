@@ -1,0 +1,430 @@
+/* Copyright © 2025 Jose Israel Castro. All rights reserved. */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap');
+
+@keyframes slideUp {
+  	from {
+    	opacity: 0;
+    	transform: translateY(100px);
+  	}
+  	to {
+    	opacity: 1;
+    	transform: translateY(0);
+  	}
+}
+
+@keyframes slideDown {
+  	from {
+    	opacity: 0;
+    	transform: translateY(0);
+  	}
+  	to {
+    	opacity: 1;
+    	transform: translateY(100px);
+  	}
+}
+
+@keyframes slideLeft {
+  	from { 
+		opacity: 0; 
+		transform: translateX(-100px); 
+	}
+  	to { 
+		opacity: 1; 
+		transform: translateX(0); 
+	}
+}
+
+@keyframes slideRight {
+  	from { 
+		opacity: 0; 
+		transform: translateX(100px); 
+	}
+  	to { 
+		opacity: 1; 
+		transform: translateX(0); 
+	}
+}
+
+html, body {
+    background-color: #001A6E;
+	height: 100%;
+	margin: 0;
+	font-family: 'Poppins', sans-serif;
+}
+
+#box1 strong {
+	color: #005a70;
+	font-size: larger;
+}
+
+#box2 strong {
+	color: #9f0000;
+	font-size: larger;
+}
+
+#box3 strong {
+	color: #1848a0;
+	font-size: larger;
+}
+
+#box4 strong {
+	color: #1f1f1f;
+	font-size: larger;
+}
+
+#box5 strong {
+	color: #9f0000;
+	font-size: larger;
+}
+
+#featured strong {
+	color: #9f0000;
+	font-size: large;
+}
+
+#navbar {
+	height: 50px;
+	overflow: hidden;
+	background-color: #F8F8F8;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	z-index: 1000;
+	position: fixed;
+	width: 100%;
+	top: 0;
+	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+#navbar a {
+	justify-content: center;
+	width: 15vh;
+	position: relative;
+	display: inline-block;
+	text-align: center;
+	padding: 0px 20px;
+	text-decoration: none;
+	overflow: hidden;
+	font-family: 'Poppins', sans-serif;
+}
+
+#homebt {
+	border-right: 1px solid gray;
+}
+
+#archives {
+	border-left: 1px solid gray;
+}
+
+#navbar a:hover {
+	color: #608BC1;
+}
+
+/* Login Page */
+#index {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-direction: column;
+}
+
+#login_container {
+	border-radius: 25px;
+	background-color: white;
+	padding: 3vw;
+	height: 130px;
+	width: 80vw;
+	max-width: 280px;
+	text-align: center;
+	margin: 1vw;
+	opacity: 0;
+  	transform: translateY(60px); 
+}
+
+#login_container.show {
+  animation: slideUp 1.0s ease-out forwards;
+}
+
+#main_form {
+	text-align: center;
+}
+
+label {
+	color: #001A6E;
+	font-family: 'Poppins', sans-serif;
+	font-weight: bold;
+	font-size: 22px;
+}
+
+#pass_input {
+	font-size: 20px;
+	text-align: center;
+	margin-top: 5px;
+	margin-bottom: 10px;
+	padding: 3px;
+	border-radius: 15px;
+	max-width: 200px;
+	min-width: 185px;
+}
+
+#login_bt {
+	font-family: 'Poppins', sans-serif;
+	font-size: 22px;
+	font-weight: bold;
+	border: 0;
+	background-color: #001A6E;
+	border-radius: 18px;
+	border: 2px solid black;
+	padding: 0 68px;
+	color: white;
+}
+
+/* Home Page */
+#home {
+	padding-top: 4vh;
+    max-height: max-content;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    box-sizing: border-box;
+}
+
+#featured {
+    border-radius: 12px;
+    max-height: 800px;
+    max-width: 500px;
+    width: auto;
+    z-index: 2;
+    padding: 20px;
+    margin: 0;
+    opacity: 0;
+    transform: translateY(60px);
+}
+
+#featured.show {
+	animation: slideDown 1.0s ease-out forwards;
+}
+
+#pic_div {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    z-index: 3;
+    pointer-events: none;
+}
+
+#pic_div img {
+	bottom: 0;
+    height: 350px;
+    width: auto;
+    object-fit: cover;
+    border-radius: 8px;
+    pointer-events: auto;
+    filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.4))
+            drop-shadow(0 0 20px rgba(0, 0, 0, 0.4))
+            drop-shadow(0 2px 4px rgba(0, 0, 0, 0.4));
+}
+
+#left_pic {
+	margin-bottom: -20px;
+	opacity: 0;
+  	transform: translateY(60px); 
+}
+
+#left_pic.show {
+  animation: slideLeft 1.0s ease-out forwards;
+}
+
+
+#right_pic {
+	opacity: 0;
+  	transform: translateY(60px); 
+}
+
+#right_pic.show {
+  animation: slideRight 1.0s ease-out forwards;
+}
+
+#featured #content {
+	background: #F8F8F8;
+	padding: 15px 25px;
+	text-align: justify;
+}
+
+/* Archive Page */
+#archive-page {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding-top: 60px;
+}
+
+#letter_container {
+	margin: 0 auto 20px;
+	max-width: 500px;
+	display: block;
+}
+
+.expandable {
+	max-width: 500px;
+	overflow: hidden;
+	transition: max-height 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+	cursor: pointer;
+	margin: 10px auto;
+}
+
+#header img {
+	width: 25px;
+	height: 25px;
+}
+
+.expandable #header {
+	background: #D8C4B6;
+	padding: 15px;
+	font-weight: 100;
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+}
+
+.expandable #content {
+	background: #F8F8F8;
+	padding: 15px 25px;
+	text-align: justify;
+}
+
+.expandable.collapsed {
+	max-height: 50px;
+}
+
+#inner_header {
+	display: flex;
+	flex-direction: row;
+	justify-content: space-between;
+	align-items: center;
+}
+
+#inner_header p {
+	font-size: 17px;
+}
+
+#date {
+	margin-top: -15px;
+	text-align: right;
+	font-weight: 100;
+	color: gray;
+}
+
+.expandable p {
+	font-size: 17px;
+}
+
+#featured p {
+	font-size: 17px;
+}
+
+#box1 {
+	opacity: 0;
+  	transform: translateY(60px); 
+}
+
+#box1.show {
+	animation: slideLeft 1.0s ease-out forwards;
+}
+
+#box2 {
+	opacity: 0;
+  	transform: translateY(60px); 
+}
+
+#box2.show {
+	animation: slideRight 1.0s ease-out forwards;
+}
+
+#box3 {
+	opacity: 0;
+  	transform: translateY(60px); 
+}
+
+#box3.show {
+	animation: slideLeft 1.0s ease-out forwards;
+}
+
+#box4 {
+	opacity: 0;
+  	transform: translateY(60px); 
+}
+
+#box4.show {
+	animation: slideRight 1.0s ease-out forwards;
+}
+
+#box5 {
+	opacity: 0;
+  	transform: translateY(60px); 
+}
+
+#box5.show {
+	animation: slideLeft 1.0s ease-out forwards;
+}
+
+@media (max-width: 1024px) {
+    #pic_div img {
+        height: 35vh;
+    }
+}
+
+@media (max-width: 900px) {
+    #pic_div img {
+        height: 30vh;
+        margin-bottom: -20px;
+    }
+    #featured {
+        margin-top: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    #pic_div img {
+        height: 25vh;
+    }
+}
+
+@media (max-width: 600px) {
+    #home {
+        padding-top: 10vh;
+    }
+    #login_container {
+        min-height: 150px;
+        padding: 2vw;
+        padding-top: 8vw;
+    }
+    #letter_container {
+        padding: 10px;
+    }
+    #pic_div img {
+        height: 25 vh;
+        margin-bottom: -15px;
+    }
+    #featured {
+        margin-top: 30px;
+    }
+}
+
+@media (max-width: 480px) {
+    #pic_div img {
+        height: 20vh;
+    }
+}
+
+@media (max-width: 360px) {
+    #pic_div img {
+        height: 20vh;
+    }
+}
+/* Copyright © 2025 Jose Israel Castro. All rights reserved. */
